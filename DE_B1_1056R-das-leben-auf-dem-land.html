@@ -907,6 +907,7 @@ html[data-theme="dark"] #sec-redewendungen .rw-h,html[data-theme="dark"] #sec-re
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #sec-redewendungen .rw-sticky{background:#22253a}:root:not([data-theme="light"]) #sec-redewendungen .rw-h,:root:not([data-theme="light"]) #sec-redewendungen .rw-sticky-titel,:root:not([data-theme="light"]) #sec-redewendungen .rw-karte b{color:#5eead4}}
 </style>
 
+
 <style id="redewendung-css">/* REDEWENDUNG-BAUSTEIN v2 */
 .idiom{background:#bdeedb;color:#0b4d3c;border-radius:4px;padding:1px 4px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .idiom.idiom-ende::after{content:" \1F4AC";font-size:.72em;vertical-align:.3em}
@@ -920,6 +921,8 @@ html[data-theme="dark"] #sec-redewendungen .rw-h,html[data-theme="dark"] #sec-re
 .idiom-pop .lbl{font-weight:600}
 .idiom-pop .warn{color:#b91c1c}
 #wortschatzContainer .luecken-item.ws-rw{border-left-color:#5dcaa5!important;background:#e8f8f1!important}
+.ws-item.ws-rw{border-left:4px solid #5dcaa5}
+.ws-item.ws-rw:not(.correct):not(.wrong){background:#e8f8f1}
 #wortschatzContainer .luecken-item.ws-rw>div:first-child{color:#0f6e56!important}
 html[data-theme="dark"] .idiom{background:#145444;color:#c9f5e4}
 html[data-theme="dark"] .idiom.idiom-aktiv{background:#1d6b56}
@@ -928,6 +931,7 @@ html[data-theme="dark"] .idiom-hint .idiom-probe{background:#145444;color:#c9f5e
 html[data-theme="dark"] .idiom-pop{background:#2a2d45;color:#e5e7eb}
 html[data-theme="dark"] .idiom-pop h4{color:#9fe1cb}
 html[data-theme="dark"] #wortschatzContainer .luecken-item.ws-rw{background:#143533!important}
+html[data-theme="dark"] .ws-item.ws-rw:not(.correct):not(.wrong){background:#143533}
 html[data-theme="dark"] #wortschatzContainer .luecken-item.ws-rw>div:first-child{color:#9fe1cb!important}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .idiom{background:#145444;color:#c9f5e4}:root:not([data-theme="light"]) .idiom.idiom-aktiv{background:#1d6b56}:root:not([data-theme="light"]) .idiom-hint{background:#143533;color:#9fe1cb}:root:not([data-theme="light"]) .idiom-hint .idiom-probe{background:#145444;color:#c9f5e4}:root:not([data-theme="light"]) .idiom-pop{background:#2a2d45;color:#e5e7eb}:root:not([data-theme="light"]) .idiom-pop h4{color:#9fe1cb}:root:not([data-theme="light"]) #wortschatzContainer .luecken-item.ws-rw{background:#143533!important}:root:not([data-theme="light"]) #wortschatzContainer .luecken-item.ws-rw>div:first-child{color:#9fe1cb!important}}
 </style>
@@ -2981,8 +2985,8 @@ SIT.forEach(function(q,i){var it=el('div','rw-item');it.appendChild(el('div','rw
     if((e.key==='Enter'||e.key===' ')&&el&&el.classList&&el.classList.contains('idiom')){e.preventDefault();auf(el);}
   });
   window.addEventListener('resize',zu);
-  function wsMark(){document.querySelectorAll('#wortschatzContainer .luecken-item').forEach(function(r){var f=r.firstElementChild;if(f&&f.textContent.trim().indexOf('\uD83D\uDCAC')===0)r.classList.add('ws-rw');});}
-  wsMark();var wc=document.getElementById('wortschatzContainer');if(wc&&window.MutationObserver)new MutationObserver(wsMark).observe(wc,{childList:true});
+  function wsMark(){document.querySelectorAll('#wortschatzContainer .luecken-item, .ws-item').forEach(function(r){var f=r.firstElementChild;if(f&&f.textContent.indexOf('\uD83D\uDCAC')!==-1)r.classList.add('ws-rw');});}
+  wsMark();if(window.MutationObserver)new MutationObserver(function(){wsMark();}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
